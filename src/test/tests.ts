@@ -96,7 +96,7 @@ const schema = new GraphQLSchema({
           return data[id];
         },
         subscribe: () => {
-          return testPubsub.asyncIterator('user');
+          return testPubsub.asyncIterableIterator('user');
         },
       },
       userFiltered: {
@@ -107,7 +107,7 @@ const schema = new GraphQLSchema({
         resolve: (_, { id }) => {
           return data[id];
         },
-        subscribe: withFilter(() => testPubsub.asyncIterator('userFiltered'),
+        subscribe: withFilter(() => testPubsub.asyncIterableIterator('userFiltered'),
           (user: any, args: { [key: string]: any }) => {
             return !args['id'] || user.id === parseInt(args['id'], 10);
           }),
@@ -118,7 +118,7 @@ const schema = new GraphQLSchema({
           return ctx;
         },
         subscribe: () => {
-          return testPubsub.asyncIterator('context');
+          return testPubsub.asyncIterableIterator('context');
         },
       },
       error: {
@@ -127,7 +127,7 @@ const schema = new GraphQLSchema({
           throw new Error('E1');
         },
         subscribe: () => {
-          return testPubsub.asyncIterator('error');
+          return testPubsub.asyncIterableIterator('error');
         },
       },
     },
@@ -159,7 +159,7 @@ const subscriptionsSchema = new GraphQLSchema({
         subscribe: () => {
           subscriptionAsyncIteratorSpy();
 
-          return subscriptionsPubSub.asyncIterator(TEST_PUBLICATION);
+          return subscriptionsPubSub.asyncIterableIterator(TEST_PUBLICATION);
         },
       },
     },
