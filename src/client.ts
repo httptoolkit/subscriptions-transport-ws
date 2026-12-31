@@ -6,7 +6,7 @@ import * as Backoff from 'backo2';
 import { default as EventEmitterType, EventEmitter, ListenerFn } from 'eventemitter3';
 import isString from './utils/is-string';
 import isObject from './utils/is-object';
-import { ExecutionResult } from 'graphql/execution/execute';
+import { ExecutionResult } from 'graphql';
 import { print } from 'graphql/language/printer';
 import { DocumentNode } from 'graphql/language/ast';
 import { getOperationAST } from 'graphql/utilities/getOperationAST';

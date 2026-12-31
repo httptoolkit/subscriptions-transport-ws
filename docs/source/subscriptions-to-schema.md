@@ -27,7 +27,7 @@ schema {
 
 Create a resolver just like queries and mutations, but instead of function, pass an Object with `subscribe` field and a subscription resolver method.
 
-The subscription resolver method must return `AsyncIterator`, which you can get from using `asyncIterator` method of your `PubSub`:
+The subscription resolver method must return `AsyncIterator`, which you can get from using the `asyncIterableIterator` method of your `PubSub`:
 
 ```js
 const rootResolver = {
@@ -35,7 +35,7 @@ const rootResolver = {
     Mutation: () => { ... },
     Subscription: {
         commentAdded: {
-          subscribe: () => pubsub.asyncIterator('commentAdded')
+          subscribe: () => pubsub.asyncIterableIterator('commentAdded')
         }
     },
 };
@@ -63,7 +63,7 @@ const rootResolver = {
               customData: payload,
             };
           },
-          subscribe: () => pubsub.asyncIterator('commentAdded')
+          subscribe: () => pubsub.asyncIterableIterator('commentAdded')
         }
     },
 };

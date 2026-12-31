@@ -13,7 +13,6 @@ import {
   specifiedRules,
   GraphQLFieldResolver,
   ExecutionArgs,
-  SubscriptionArgs,
 } from 'graphql';
 import { createEmptyIterable } from './utils/empty-iterable';
 import { createAsyncIterator, forAwaitEach, isAsyncIterable } from 'iterall';
@@ -62,7 +61,8 @@ export type ExecuteFunction = (args: ExecutionArgs) =>
   | Promise<ExecutionResult>
   | AsyncIterator<ExecutionResult>;
 
-export type SubscribeFunction = (args: SubscriptionArgs) =>
+export type SubscribeFunction = (args: ExecutionArgs) =>
+  | ExecutionResult
   | AsyncIterator<ExecutionResult>
   | Promise<AsyncIterator<ExecutionResult> | ExecutionResult>;
 
